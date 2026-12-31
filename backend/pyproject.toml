@@ -1,0 +1,11 @@
+[project]
+name = "sarvaai-backend"
+version = "0.1.0"
+description = "SarvaAI — Multilingual AI Platform Backend (FastAPI)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+addopts = "-v --tb=short"

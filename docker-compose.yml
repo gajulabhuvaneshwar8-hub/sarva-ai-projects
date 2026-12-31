@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: sarvaai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sarvaai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sarvaai_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-sarvaai}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - sarvaai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sarvaai} -d ${POSTGRES_DB:-sarvaai}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sarvaai_pgdata:
